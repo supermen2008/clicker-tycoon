@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f7f8" />
+    <title>Clicker Tycoon</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">CT</div>
+        <div><h1>Clicker Tycoon</h1><p id="welcome-text">Твоя маленька імперія</p></div>
+        <span class="online-dot" title="Гра готова"></span>
+      </header>
+
+      <main>
+        <section class="screen active" id="game-screen" aria-labelledby="game-title">
+          <h2 class="sr-only" id="game-title">Гра</h2>
+          <article class="balance-card">
+            <div class="balance-caption">Баланс</div>
+            <div class="balance-line"><span class="coin" aria-hidden="true">₴</span><strong id="balance">85</strong><span class="currency">монет</span></div>
+            <div class="income-grid">
+              <div class="income-item"><span>За клік</span><strong>+<span id="click-income">3</span></strong></div>
+              <div class="income-item"><span>За секунду</span><strong>+<span id="passive-income">1</span></strong></div>
+            </div>
+          </article>
+
+          <div class="click-area">
+            <button class="earn-button" id="earn-button" type="button" aria-label="Заробити монети">
+              <span class="earn-coin" aria-hidden="true">₴</span>
+              <span>ЗАРОБИТИ</span>
+            </button>
+            <p class="hint">Кожне натискання додає <strong>+<span id="click-hint">3</span> монети</strong></p>
+          </div>
+        </section>
+
+        <section class="screen" id="shop-screen" aria-labelledby="shop-title" hidden>
+          <div class="section-heading"><div><p class="eyebrow">РОЗВИВАЙ БІЗНЕС</p><h2 id="shop-title">Магазин</h2></div><span class="shop-balance"><span class="coin small">₴</span><strong id="shop-balance">85</strong></span></div>
+          <article class="upgrade-card">
+            <div class="upgrade-top"><span class="upgrade-icon" aria-hidden="true">⚙</span><div><h3>Обладнання</h3><p>+1 монета за клік</p><small>Куплено: <span id="equipment-count">2</span></small></div></div>
+            <div class="upgrade-bottom"><strong class="price"><span class="coin small">₴</span><span id="equipment-price">40</span></strong><button class="buy-button" id="buy-equipment" type="button">Купити</button></div>
+            <p class="shortage" id="equipment-shortage" hidden></p>
+          </article>
+          <article class="upgrade-card">
+            <div class="upgrade-top"><span class="upgrade-icon person" aria-hidden="true">♙</span><div><h3>Найм працівника</h3><p>+1 монета за секунду</p><small>Куплено: <span id="worker-count">1</span></small></div></div>
+            <div class="upgrade-bottom"><strong class="price"><span class="coin small">₴</span><span id="worker-price">100</span></strong><button class="buy-button" id="buy-worker" type="button">Купити</button></div>
+            <p class="shortage" id="worker-shortage" hidden></p>
+          </article>
+          <p class="shop-note">Кожна наступна покупка коштує вдвічі дорожче.</p>
+        </section>
+
+        <section class="screen" id="rules-screen" aria-labelledby="rules-title" hidden>
+          <div class="section-heading"><div><p class="eyebrow">КОРОТКА ІНСТРУКЦІЯ</p><h2 id="rules-title">Правила гри</h2></div></div>
+          <article class="rule-card"><span>1</span><div><h3>Заробляй натисканням</h3><p>Кожен клік додає до балансу монети за клік.</p></div></article>
+          <article class="rule-card"><span>2</span><div><h3>Купуй покращення</h3><p>Обладнання збільшує дохід за клік, працівник — за секунду.</p></div></article>
+          <article class="rule-card"><span>3</span><div><h3>Отримуй пасивний дохід</h3><p>Монети автоматично додаються, поки гра відкрита.</p></div></article>
+          <article class="rule-card"><span>4</span><div><h3>Прогрес зберігається</h3><p>Баланс і покупки зберігаються на цьому пристрої.</p></div></article>
+          <button class="reset-button" id="reset-button" type="button">Почати спочатку</button>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Розділи гри">
+        <button class="nav-button active" data-screen="game" type="button"><span aria-hidden="true">◉</span><small>Гра</small></button>
+        <button class="nav-button" data-screen="shop" type="button"><span aria-hidden="true">▢</span><small>Магазин</small></button>
+        <button class="nav-button" data-screen="rules" type="button"><span aria-hidden="true">▤</span><small>Правила</small></button>
+      </nav>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
